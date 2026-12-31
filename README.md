@@ -83,7 +83,26 @@ python ko_patch/patch.py --restore
 
 ---
 
+## 주의사항
+
+1. **기존 한글패치가 설치된 경우**
+   * 패처는 최초 실행 시 현재 게임 폴더의 파일을 `_backup_english/`에 백업합니다.
+   * 이미 다른 비공식 한글패치가 설치되어 있다면 **반드시 스팀에서 `속성 → 설치된 파일 → 게임 파일 무결성 검사`로 영문 원본을 복구한 뒤** 이 패처를 실행하세요.
+2. **멀티플레이 / 익스터미나투스 관련**
+   * **IME 픽스(`version.dll`)** 는 원본 게임 파일을 수정하지 않아 멀티플레이에 영향을 주지 않습니다.
+   * **한글패치(`ucs.pc`, `ui_common_pc.oppc`)** 는 게임 데이터 파일을 변경하므로, 멀티플레이 중 문제가 발생하면 `uninstall.bat` 또는 패처 메뉴 `[4] 전체 원복`으로 영문 원본으로 되돌려 플레이하세요.
+3. **게임 내 한글 채팅 불가 (`version.dll`)**
+   * IME/TSF 비활성화 패치 적용 시 게임 프로세스 내 입력기가 꺼지므로, 게임 내 채팅창에서는 영문만 입력할 수 있습니다.
+   * `dinput8.dll`을 사용하는 고코어 CPU 크래시 픽스(`SpaceMarineCoreFix`)와는 충돌하지 않고 함께 사용할 수 있습니다.
+4. **Windows SmartScreen / 백신 경고 안내**
+   * `SpaceMarine_KR_IME_Patcher.exe`(PyInstaller 패키징)와 `version.dll`은 코드 서명이 없는 오픈소스 빌드이므로 Windows Defender/SmartScreen 경고가 표시될 수 있습니다.
+   * 불안하신 경우 이 저장소의 소스코드(`ime_fix/version_proxy.cpp`, `ko_patch/patch.py`)를 직접 확인한 뒤 `ime_fix/build.bat` 및 `python ko_patch/patch.py`로 직접 빌드·적용하실 수 있습니다.
+5. **무결성 검사 및 번역 피드백**
+   * 스팀 게임 파일 무결성 검사를 실행하면 한글패치 파일이 영문 원본으로 초기화되므로 패처를 다시 실행해 주세요.
+   * 전체 9,845개 항목을 번역했으며, 플레이 중 어색한 번역이나 UI 겹침·잘림을 발견하시면 GitHub Issues로 제보해 주세요.
+
+---
+
 ## 참고 및 면책 사항
 * 본 프로젝트는 비공식 유저 패치이며, *Warhammer 40,000: Space Marine*의 모든 원작 권리는 Games Workshop, SEGA 및 Relic Entertainment에 있습니다.
 * 게임 원본 바이너리 및 에셋 파일은 본 저장소에 포함되어 있지 않습니다.
-* 멀티플레이 시 문제가 발생할 경우 `--restore` 옵션으로 영문 원본으로 복구해 플레이하실 수 있습니다. (IME 픽스 `version.dll`은 원본 파일을 수정하지 않습니다.)
